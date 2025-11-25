@@ -54,29 +54,6 @@ services:
       - MYSQL_ROOT_PASSWORD=mydb6789tyui
     networks:
       - example1-network
-  backup:
-    image: mysql:5.7-debian
-    depends_on:
-      - mysql1
-    environment:
-      - MYSQL_DATABASE=mydb
-      - MYSQL_ROOT_PASSWORD=mydb6789tyui
-    volumes:
-      - ./dbscripts:/dbscripts
-    command: >
-      /bin/bash -c "
-      apt-get update &&
-      apt-get install -y cron &&
-      chmod +x /dbscripts/backupdb.sh &&
-      echo '*/5 * * * * root /dbscripts/backupdb.sh >> /var/log/backup.log 2>&1' > /etc/cron.d/db-backup &&
-      chmod 0644 /etc/cron.d/db-backup &&
-      crontab /etc/cron.d/db-backup &&
-      touch /var/log/backup.log &&
-      cron -f
-      "
-    networks:
-      - example1-network
-
 networks:
   example1-network:
     driver: bridge
